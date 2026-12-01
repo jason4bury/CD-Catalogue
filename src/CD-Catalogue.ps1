@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "CD Catalogue v<version>".
 $script:AppName     = 'CD Catalogue'
-$script:AppVersion  = '1.07'
+$script:AppVersion  = '1.08'
 $script:Description = 'PowerShell/WPF tool for cataloguing a CD collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/CD-Catalogue'
@@ -894,11 +894,11 @@ WHAT IT DOES
 CD Catalogue keeps a searchable list of your CDs: artist, album, year, label, number of tracks and discs, the barcode, the cover, where each CD is kept and your own notes. Add a CD by scanning its barcode, by putting it in the PC's drive and pressing Read CD, or by hand.
 
 ADDING CDS BY BARCODE
-Click in the barcode box at the top and scan the barcode on the back of the CD with a USB or Bluetooth barcode scanner (it types the number and presses Enter for you), or type the number under the bars and press Enter. The details come from MusicBrainz and the cover from the Cover Art Archive (both free, no account). You can scan one CD after another: each is looked up in turn, about one a second. A CD already in the list is pointed out instead of being added twice. A barcode MusicBrainz doesn't know is still added, as "(not found)", so you can fill it in with Edit.
-
+Click in the barcode box at the top and scan the barcode on the back of the CD with a USB or Bluetooth barcode scanner (it types the number and presses Enter for you), or type the number under the bars and press Enter (or Add CD). The details come from MusicBrainz and the cover from the Cover Art Archive (both free, no account). You can scan one CD after another: each is looked up in turn, about one a second. A CD already in the list is pointed out instead of being added twice. A barcode MusicBrainz doesn't know is still added, as "(not found)", so you can fill it in with Edit.
 
 READ CD (THE CD IN THE DRIVE)
 With a CD in this PC's drive, press Read CD: no barcode needed. The app reads where each track starts on the disc and works out its MusicBrainz Disc ID, which singles out the pressing, then looks it up and adds it like a scanned CD (with Which version is yours? when a few pressings share the same tracks). Nothing is ripped or copied, and a CD already in your catalogue is pointed out. If MusicBrainz doesn't know the disc, scan its barcode or use Add by hand.
+
 SCANNING SEVERAL CDS FIRST
 Scan several lets you scan a pile of CDs before anything is looked up. Press Scan several, scan the first CD, then the next, and so on: each barcode goes on a waiting list (the status line shows them, and the Search button how many). When you've scanned them all, press Search (or press Enter in the empty barcode box, or type search). They're then looked up one after another, about one a second, and each appears in the list as it's found. A CD already in your catalogue, or already on the list, is pointed out as you scan it. Cancel (or Esc) leaves Scan several and forgets the list.
 

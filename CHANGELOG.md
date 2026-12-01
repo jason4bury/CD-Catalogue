@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.08] - 2026-12-01
+### Changed
+- **Help** names the Add CD button beside the barcode box, and Read CD and Scan several each start with a
+  blank line like the other sections.
+
 ## [1.07] - 2026-11-23
 ### Changed
 - **Help** mentions Read CD wherever it helps: in What it does, CDs without a barcode (a CD with no barcode can
