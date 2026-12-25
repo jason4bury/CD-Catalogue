@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "CD Catalogue v<version>".
 $script:AppName     = 'CD Catalogue'
-$script:AppVersion  = '1.09'
+$script:AppVersion  = '1.10'
 $script:Description = 'PowerShell/WPF tool for cataloguing a CD collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/CD-Catalogue'
@@ -960,7 +960,7 @@ Backup (in the side bar) saves your whole catalogue (the CDs, your notes, covers
 MUSICBRAINZ ACCOUNT (OPTIONAL)
 Looking CDs up never needs an account. If you have a MusicBrainz account, two more things are possible:
 - Add to MusicBrainz: a CD whose barcode MusicBrainz doesn't know shows Add to MusicBrainz instead of MusicBrainz. It opens MusicBrainz's Add release page with the barcode (and any artist, album, label and year you typed in) filled in. Sign in there, add the tracks and enter the edit. Once MusicBrainz has it, Edit and Look up here fill in the rest and the cover, and anyone else who scans that CD will find it.
-- MB collection: sends your CDs to a collection in your account, so the CDs you own are listed on musicbrainz.org. The first time, register an application in your MusicBrainz account (type Installed application), paste its client ID and secret, press Sign in, allow it in the browser and paste the code it shows. The sign-in is kept for next time, encrypted for your Windows account; your MusicBrainz password is never seen or kept by the app. Pick a collection (make one on MusicBrainz first if you have none) and press Send my CDs. Sending again is safe: CDs already there stay as they are. Sign out forgets it all on this PC.
+- MB collection: sends your CDs to a collection in your account, so the CDs you own are listed on musicbrainz.org. The first time, register an application in your MusicBrainz account (type Installed application), paste its client ID and secret, press Sign in, allow it in the browser and paste the code it shows. The sign-in is kept for next time, encrypted for your Windows account; your MusicBrainz password is never seen or kept by the app. Pick a collection (make one on MusicBrainz first if you have none) and press Send my CDs. Refresh gets your list of collections again, for example after you've made a new one. Sending again is safe: CDs already there stay as they are. Sign out forgets it all on this PC.
 
 WINDOW SIZE
 The window opens big, filling most of the screen, so you see as many covers as will fit. Make it bigger or smaller (or maximise it) and it opens that way next time.

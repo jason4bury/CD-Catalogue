@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.10] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Refresh, in the MB collection window.
+
 ## [1.09] - 2026-12-07
 
 ### Fixed
