@@ -15,12 +15,12 @@ function Test-DarkLook {
 $script:Dark = Test-DarkLook
 $script:Palette = if ($script:Dark) {
     @{ Page = '#101B1C'; Card = '#182728'; Line = '#2B3F40'; Ink = '#EAF2F0'; Soft = '#93A9A6'; Accent = '#F4B740'; AccentInk = '#17201F'
-       Field = '#213435'; Chip = '#223637'; Hover = '#263D3E'; Select = '#31504F'; Thumb = '#3C5756'; Sleeve = '#213435'; Disc = '#45615F'
+       Field = '#213435'; Chip = '#223637'; Hover = '#263D3E'; Select = '#31504F'; Thumb = '#3C5756'; ScrollThumb = '#3C5756'; Sleeve = '#213435'; Disc = '#45615F'
        Rail = '#0A1314'; RailInk = '#DCE9E6'; RailMark = '#F4B740'; RailHover = '#1A2A2B'
        Good = '#5FD3A0'; Warn = '#F0A85C'; Bad = '#F07178' }
 } else {
     @{ Page = '#E9F0EE'; Card = '#FBFDFC'; Line = '#C5D5D1'; Ink = '#142625'; Soft = '#536966'; Accent = '#0C6663'; AccentInk = '#FFFFFF'
-       Field = '#EBF1EF'; Chip = '#E3ECEA'; Hover = '#D8E6E2'; Select = '#C0DCD6'; Thumb = '#AFC4BF'; Sleeve = '#D3E1DE'; Disc = '#9DB8B3'
+       Field = '#EBF1EF'; Chip = '#E3ECEA'; Hover = '#D8E6E2'; Select = '#C0DCD6'; Thumb = '#AFC4BF'; ScrollThumb = '#758B87'; Sleeve = '#D3E1DE'; Disc = '#9DB8B3'
        Rail = '#0B3C3D'; RailInk = '#E3EFEC'; RailMark = '#F4B740'; RailHover = '#165051'
        Good = '#146C45'; Warn = '#8A4F00'; Bad = '#B3261E' }
 }
@@ -150,7 +150,7 @@ $script:Styles = @'
     </Style>
     <Style x:Key="BuThumb" TargetType="Thumb">
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
-        <Border x:Name="T" CornerRadius="3" Background="{Thumb}"/>
+        <Border x:Name="T" CornerRadius="3" Background="{ScrollThumb}"/>
         <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="{Soft}"/></Trigger></ControlTemplate.Triggers>
       </ControlTemplate></Setter.Value></Setter>
     </Style>
