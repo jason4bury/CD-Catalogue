@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ## [1.11] - 2026-12-26
 ### Changed
 - Tidier code behind the scenes: each place where the app quietly steps past a small problem (such as a picture or setting it can't read) now says why. Nothing changes in how the app works.
+- Behind the scenes, the script is split into parts (`src\parts`, `parts\` in the release), loaded in order when CD Catalogue starts. Nothing changes in how it looks or works.
 
 ## [1.10] - 2026-12-25
 
