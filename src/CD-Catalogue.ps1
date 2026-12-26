@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "CD Catalogue v<version>".
 $script:AppName     = 'CD Catalogue'
-$script:AppVersion  = '1.10'
+$script:AppVersion  = '1.11'
 $script:Description = 'PowerShell/WPF tool for cataloguing a CD collection'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/CD-Catalogue'
@@ -124,7 +124,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }   # no Windows look setting to read: use the light look
         }
         default { return $false }
     }
@@ -811,7 +811,7 @@ $script:InfoScan = {
             # The summary drops pronunciations and the like, leaving gaps such as "Yorke ;": close them up.
             $text = ([string]$s.extract -replace '\(\s*[;,]?\s*\)', '' -replace '\s+([;,.])', '$1' -replace '\s{2,}', ' ').Trim()
             return @{ Text = $text; Url = [string]$s.content_urls.desktop.page }
-        } catch { return $null }
+        } catch { return $null }   # no Wikipedia summary: the info shows without one
     }
     try {
         $res = @{ Cd = $null; Artist = $null; Fetched = (Get-Date).ToString('s') }
@@ -1455,7 +1455,7 @@ function Get-Picture([string]$Path, [int]$Width = 400) {
         $img = New-Object Windows.Media.Imaging.BitmapImage
         $img.BeginInit(); $img.StreamSource = New-Object IO.MemoryStream (, [IO.File]::ReadAllBytes($Path)); $img.CacheOption = 'OnLoad'; $img.DecodePixelWidth = $Width; $img.EndInit(); $img.Freeze()
         return $img
-    } catch { return $null }
+    } catch { return $null }   # a picture that can't be read shows as none
 }
 
 # ---------------------------------------------------------------------------
@@ -1473,7 +1473,7 @@ function Format-InfoDate([string]$Date) {
 
 function Get-CountryName([string]$Code) {
     switch ($Code) { '' { return '' } 'XE' { return 'Europe' } 'XW' { return 'Worldwide' } 'XU' { return '' } }
-    try { return (New-Object Globalization.RegionInfo $Code).DisplayName } catch { return $Code }
+    try { return (New-Object Globalization.RegionInfo $Code).DisplayName } catch { return $Code }   # not a country Windows knows: the code is shown
 }
 
 function Add-InfoText($Panel, [string]$Text, [string]$Kind = 'Body') {
@@ -1686,10 +1686,10 @@ STYLES
     $w.Add_Closing({ $timer.Stop(); if ($st.PS) { try { $st.PS.Stop(); $st.PS.Dispose() } catch { Write-Verbose 'stopped' } } })
     $w.Add_ContentRendered({
         $res = $null
-        if (Test-Path -LiteralPath $cache) { try { $res = Get-Content -LiteralPath $cache -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $res = $null } }
+        if (Test-Path -LiteralPath $cache) { try { $res = Get-Content -LiteralPath $cache -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $res = $null <# a damaged saved copy: looked up again #> } }
         if ($res) {
             Invoke-Safely { Show-InfoResult $w $Item $res }
-            $when = try { ([datetime]$res.Fetched).ToString('d MMMM yyyy') } catch { '' }
+            $when = try { ([datetime]$res.Fetched).ToString('d MMMM yyyy') } catch { '' }   # no look-up date: none shown
             $status.Text = "From MusicBrainz and Wikipedia$(if ($when) { ", looked up $when" }). Look up again for the latest."
         } else { & $start }
     })
@@ -2524,9 +2524,9 @@ $script:DiscScan = {
     function Get-MediumUrl([string]$Release) {
         try { $j = Invoke-RestMethod -Uri "https://coverartarchive.org/release/$Release" -UserAgent $Agent -TimeoutSec 20 }
         catch {
-            $code = 0; try { $code = [int]$_.Exception.Response.StatusCode } catch { $code = 0 }
+            $code = 0; try { $code = [int]$_.Exception.Response.StatusCode } catch { $code = 0 }   # no web status: not a web error
             if ($code -eq 404 -or $code -eq 400) { return '' }
-            return $null
+            return $null   # the archive couldn't be asked: tried again next time
         }
         $img = @($j.images | Where-Object { @($_.types) -contains 'Medium' }) | Select-Object -First 1
         if (-not $img) { return '' }
@@ -2544,7 +2544,7 @@ $script:DiscScan = {
                 if ($u) { break }
                 Start-Sleep -Milliseconds 300
             }
-        } catch { return '' }
+        } catch { return '' }   # MusicBrainz couldn't be asked: no disc picture this time
     }
     if (-not $u) { return '-' }
     $file = Join-Path $Dir "$Mbid-disc.jpg"
@@ -2816,7 +2816,7 @@ $script:TrackScan = {
             $r = Invoke-RestMethod -Uri "https://musicbrainz.org/ws/2/release/$($Mbid)?inc=recordings&fmt=json" -UserAgent $Agent -TimeoutSec 20
             return ((@($r.media) | ForEach-Object { @($_.tracks) | ForEach-Object { [string]$_.title } }) -join "`n") + "`n"
         } catch {
-            $code = 0; try { $code = [int]$_.Exception.Response.StatusCode } catch { $code = 0 }
+            $code = 0; try { $code = [int]$_.Exception.Response.StatusCode } catch { $code = 0 }   # no web status: not a web error
             if ($code -eq 404 -or $code -eq 400) { return "`n" }   # gone from MusicBrainz: nothing to search
         }
     }
@@ -2875,7 +2875,7 @@ $script:GapScan = {
             Start-Sleep -Milliseconds (1100 + 2000 * $try)
             try { return Invoke-RestMethod -Uri "https://musicbrainz.org/ws/2/$Path" -UserAgent $Agent -TimeoutSec 20 }
             catch {
-                $code = 0; try { $code = [int]$_.Exception.Response.StatusCode } catch { $code = 0 }
+                $code = 0; try { $code = [int]$_.Exception.Response.StatusCode } catch { $code = 0 }   # no web status: not a web error
                 if ($try -eq 2 -or $code -eq 400 -or $code -eq 404) { throw }   # only "busy" is worth asking again
             }
         }
@@ -3201,7 +3201,7 @@ function Get-ThumbData([string]$Path, [int]$Size = 300) {
         $ms = New-Object IO.MemoryStream
         $enc.Save($ms)
         return 'data:image/jpeg;base64,' + [Convert]::ToBase64String($ms.ToArray())
-    } catch { return '' }
+    } catch { return '' }   # a picture that can't be read: the card has none
 }
 
 function Get-HtmlCard([CdItem]$Item) {
@@ -3217,7 +3217,7 @@ function Get-HtmlCard([CdItem]$Item) {
     $info = $null
     if ($Item.FromMb) {
         $cache = Join-Path (Join-Path $script:DataDir 'Info') "$($Item.Mbid).json"
-        if (Test-Path -LiteralPath $cache) { try { $info = Get-Content -LiteralPath $cache -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $info = $null } }
+        if (Test-Path -LiteralPath $cache) { try { $info = Get-Content -LiteralPath $cache -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $info = $null <# a damaged saved copy: the card shows without it #> } }
     }
     if ($info -and $info.Cd) {
         if ($info.Cd.First -and $info.Cd.First -ne $info.Cd.Date) { $facts['First out'] = Format-InfoDate ([string]$info.Cd.First) }
